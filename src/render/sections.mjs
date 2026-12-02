@@ -38,8 +38,13 @@ const esc = (v) =>
     .replace(/'/g, '&#39;');
 const list = (v) => (Array.isArray(v) ? v : []);
 const paragraphs = (text) => String(text || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
-const initials = (name = '') =>
-  name.split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+// First + last initial, ignoring titles and suffixes ("Dr. Dawn Williams" → DW, "Hyun Jin O" → HO).
+const HONORIFICS = /^(dr|mr|mrs|ms|mx|prof|esq|jr|sr|phd|md|ii|iii|iv)\.?$/i;
+const initials = (name = '') => {
+  const words = name.replace(/,/g, ' ').split(/\s+/).filter((w) => w && !HONORIFICS.test(w));
+  const picks = words.length > 1 ? [words[0], words[words.length - 1]] : words;
+  return picks.map((w) => w[0]).join('').toUpperCase();
+};
 const normPath = (p = '/') => {
   const clean = String(p).split('#')[0].split('?')[0].replace(/\/+$/, '');
   return clean === '' ? '/' : clean;
