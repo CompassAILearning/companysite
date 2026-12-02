@@ -286,7 +286,8 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.15; }
 .quote-card figcaption { margin-top: 20px; font-weight: 700; color: var(--blue); }
 
 /* Team */
-.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; text-align: center; }
+.team-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; text-align: center; }
+.team-grid > * { flex: 0 1 calc((100% - 3 * 28px) / 4); }
 .avatar {
   width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 16px;
   display: grid; place-items: center; font-weight: 800; font-size: 2rem; color: var(--blue);
@@ -358,7 +359,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.15; }
 
 @media (max-width: 960px) {
   .two-col, .card-grid, .download-grid { grid-template-columns: 1fr; }
-  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .team-grid > * { flex-basis: calc((100% - 28px) / 2); }
   .section { padding: 64px 0; }
 }
 @media (max-width: 640px) {

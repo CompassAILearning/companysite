@@ -2,20 +2,20 @@
   "title": "About",
   "seo": {
     "title": "About CompassAI — CourseCadence",
-    "description": "Learn about CompassAI, the team behind CourseCadence, and our mission to help students manage college life."
+    "description": "Learn about CompassAI, the team behind CourseCadence, and our mission to help students navigate their learning journey."
   },
   "sections": [
     {
       "type": "pageBanner",
       "eyebrow": "About CompassAI",
-      "headline": "We're building the college companion we wish we'd had",
-      "lead": "CompassAI creates tools that help students handle the jump to college. CourseCadence, our first product, turns a stack of syllabi into one personalized plan so students can focus on learning instead of logistics."
+      "headline": "We're building the learning companion we wish we'd had",
+      "lead": "CompassAI creates tools that help learners progress toward content mastery. CourseCadence, our first product, turns a stack of syllabi into one personalized plan so students can focus on learning instead of logistics."
     },
     {
       "type": "textImage",
       "background": "white",
       "heading": "Our mission",
-      "body": "College asks students to manage more at once than ever before: several courses, each with its own syllabus, deadlines and expectations, along with jobs, sports, family and a social life.\n\nWe believe no student should have to work all of that out alone. Our mission is to give every student a calm, clear view of what's next and a plan that adapts when life happens.\n\nWe design with students, not just for them. Every feature starts from real conversations about what makes college hard.",
+      "body": "CompassAI empowers students to navigate their learning journey by transforming course material into intelligent, personalized study itineraries, organizing every milestone, building deep preparation, and guiding learners from their first engagement to mastery of their subject matter.\n\nCollege asks students to manage more at once than ever before: several courses, each with its own syllabus, deadlines and expectations, along with jobs, extracurricular activities, family and a social life.\n\nWe believe no student should have to work all of that out alone. Our mission with CourseCadence is to give every student a calm, clear view of what's next and a plan that adapts when life happens.\n\nWe design with students, not just for them. Every feature starts from real conversations about what makes college hard.",
       "image": "/assets/img/hero.png",
       "imageAlt": "Students working in a college classroom",
       "imageSide": "right"
@@ -25,7 +25,7 @@
       "style": "plain",
       "background": "gray",
       "heading": "What we believe",
-      "intro": "The principles behind every decision we make about CourseCadence.",
+      "intro": "The principles behind every product decision we make.",
       "cards": [
         {
           "title": "Students first",
@@ -52,12 +52,12 @@
       "intro": "Early feedback from students using CourseCadence.",
       "quotes": [
         {
-          "quote": "As a first-year, I had no idea how much time each class really needed. CourseCadence took the guesswork out of it, and my grades showed it.",
-          "attribution": "Undeclared, Freshman"
+          "quote": "I appreciate the visualizer the app provides with topic lessons when displaying the course time. I am more prepared on what I will expect the following day. It reminded me of math assignments I had not seen on Canvas.",
+          "attribution": "Engineering, Freshman"
         },
         {
-          "quote": "The best part is that it adjusts when life happens. I missed two sessions during midterms, and instead of making me feel behind, it just reworked the rest of my week.",
-          "attribution": "Biology, Junior"
+          "quote": "The most useful thing CourseCadence did for me this week was give me a clear outline of my assignments. It reminded me about a test that I completely forgot about!",
+          "attribution": "Biology, Freshman"
         }
       ]
     },
@@ -65,26 +65,11 @@
       "type": "team",
       "background": "gray",
       "heading": "Meet the team",
-      "intro": "Educators, engineers and recent grads who remember how hard the transition can be.",
+      "intro": "More team members coming soon.",
       "members": [
         {
-          "name": "Team Member",
+          "name": "Keithe Williams",
           "role": "Co-Founder & CEO",
-          "photo": ""
-        },
-        {
-          "name": "Team Member",
-          "role": "Co-Founder & CTO",
-          "photo": ""
-        },
-        {
-          "name": "Team Member",
-          "role": "Head of Learning Science",
-          "photo": ""
-        },
-        {
-          "name": "Team Member",
-          "role": "Student Success Lead",
           "photo": ""
         }
       ]
