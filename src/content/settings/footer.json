@@ -32,6 +32,15 @@
           "url": "#"
         }
       ]
+    },
+    {
+      "heading": "Contact",
+      "links": [
+        {
+          "label": "Contact Us",
+          "url": "mailto:info@compassailearning.com"
+        }
+      ]
     }
   ]
 }
