@@ -6,18 +6,6 @@
     {
       "label": "Home",
       "url": "/"
-    },
-    {
-      "label": "About",
-      "url": "/about"
-    },
-    {
-      "label": "CourseCadence",
-      "url": "/coursecadence"
-    },
-    {
-      "label": "Download",
-      "url": "/download"
     }
   ],
   "cta": {
