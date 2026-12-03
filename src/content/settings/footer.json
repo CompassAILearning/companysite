@@ -2,7 +2,6 @@
   "logo": "/assets/img/logo-footer.png",
   "logoAlt": "CompassAI",
   "layout": "columns",
-  "tagline": "CourseCadence is a product of CompassAI.",
   "columns": [
     {
       "heading": "Student & Community",
