@@ -5,8 +5,23 @@
   "installCommand": "npm ci",
   "redirects": [
     {
+      "source": "/about",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/coursecadence",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/download",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/getting-started",
-      "destination": "/coursecadence",
+      "destination": "/",
       "permanent": true
     }
   ]

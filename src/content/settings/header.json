@@ -8,16 +8,8 @@
       "url": "/"
     },
     {
-      "label": "About",
-      "url": "/about"
-    },
-    {
       "label": "CourseCadence",
-      "url": "/coursecadence"
-    },
-    {
-      "label": "Download",
-      "url": "/download"
+      "url": "https://coursecadence.com"
     }
   ],
   "cta": {
