@@ -1,9 +1,8 @@
 ---
-// Shared layout: theme, header and footer for every page, all edited in the CMS (Settings).
+// Shared layout: theme and header for every page, all edited in the CMS (Settings).
 import theme from '../content/settings/theme.json';
 import header from '../content/settings/header.json';
-import footer from '../content/settings/footer.json';
-import { renderHeader, renderFooter, themeFont, themePalette, themeStyle } from '../render/sections.mjs';
+import { renderHeader, themeFont, themePalette, themeStyle } from '../render/sections.mjs';
 
 interface Props {
   title: string;
@@ -32,7 +31,6 @@ const font = themeFont(theme);
   <main id="main">
     <slot />
   </main>
-  <Fragment set:html={renderFooter(footer, ctx)} />
   <script is:inline src="/js/main.js"></script>
 </body>
 </html>

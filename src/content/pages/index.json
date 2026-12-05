@@ -7,7 +7,6 @@
   "sections": [
     {
       "type": "pageBanner",
-      "eyebrow": "About CompassAI",
       "headline": "We're building the learning companion we wish we'd had",
       "lead": "CompassAI creates tools that help learners progress toward content mastery. CourseCadence, our first product, turns a stack of syllabi into one personalized plan so students can focus on learning instead of logistics."
     },
