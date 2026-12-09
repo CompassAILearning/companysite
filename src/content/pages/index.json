@@ -64,11 +64,31 @@
       "type": "team",
       "background": "gray",
       "heading": "Meet the team",
-      "intro": "More team members coming soon.",
+      "intro": "The minds behind your learning companion.",
       "members": [
         {
           "name": "Keithe Williams",
           "role": "Co-Founder & CEO",
+          "photo": ""
+        },
+        {
+          "name": "Juanya Williams",
+          "role": "Co-Founder & CTO",
+          "photo": ""
+        },
+        {
+          "name": "Dawn Williams, PhD.",
+          "role": "Chief Learning Officer",
+          "photo": ""
+        },
+        {
+          "name": "Hyun Jin Oh",
+          "role": "Head of Operations",
+          "photo": ""
+        },
+        {
+          "name": "Darrell Toney",
+          "role": "Lead Developer",
           "photo": ""
         }
       ]
