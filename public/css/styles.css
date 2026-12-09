@@ -287,7 +287,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.15; }
 
 /* Team */
 .team-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; text-align: center; }
-.team-grid > * { flex: 0 1 calc((100% - 3 * 28px) / 4); }
+.team-grid > * { flex: 0 1 calc((100% - 2 * 28px) / 3); }
 .avatar {
   width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 16px;
   display: grid; place-items: center; font-weight: 800; font-size: 2rem; color: var(--blue);
