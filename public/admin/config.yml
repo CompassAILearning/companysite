@@ -224,6 +224,16 @@ _sections: &sections
             - { name: name, label: Name }
             - { name: role, label: Role }
             - { name: photo, label: Photo (square works best), widget: image, required: false }
+        - { name: advisorsHeading, label: Advisors heading, required: false, default: Advisors }
+        - name: advisors
+          label: Advisors
+          widget: list
+          required: false
+          summary: "{{fields.name}} — {{fields.role}}"
+          fields:
+            - { name: name, label: Name }
+            - { name: role, label: Role }
+            - { name: photo, label: Photo (square works best), widget: image, required: false }
         - *background
         - *anchor
 

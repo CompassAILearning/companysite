@@ -91,6 +91,19 @@
           "role": "Lead Developer",
           "photo": ""
         }
+      ],
+      "advisorsHeading": "Advisors",
+      "advisors": [
+        {
+          "name": "Stephen Vanterpool",
+          "role": "ML/LLM Advisor",
+          "photo": ""
+        },
+        {
+          "name": "Adrienne Williams, Esq.",
+          "role": "Legal Advisor",
+          "photo": ""
+        }
       ]
     }
   ]

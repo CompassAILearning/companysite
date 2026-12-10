@@ -87,6 +87,12 @@ const cards = (items, k, path) =>
 
 // ---------------- sections ----------------
 
+const teamCards = (people, field, k, ctx) => list(people).map((m, i) => `<div${k(`${field}.${i}`)}>
+            ${m.photo ? `<img class="avatar" src="${esc(ctx.img(m.photo))}" alt="${esc(m.name)}" width="120" height="120">` : `<div class="avatar" aria-hidden="true">${esc(initials(m.name))}</div>`}
+            <h3${k(`${field}.${i}.name`)}>${esc(m.name)}</h3>
+            <p${k(`${field}.${i}.role`)}>${esc(m.role)}</p>
+          </div>`).join('');
+
 const SECTIONS = {
   hero: (s, k, ctx) => `
     <section class="hero"${anchor(s)}>
@@ -188,12 +194,13 @@ const SECTIONS = {
       <div class="container">
         ${sectionHead(s, k)}
         <div class="team-grid">
-          ${list(s.members).map((m, i) => `<div${k(`members.${i}`)}>
-            ${m.photo ? `<img class="avatar" src="${esc(ctx.img(m.photo))}" alt="${esc(m.name)}" width="120" height="120">` : `<div class="avatar" aria-hidden="true">${esc(initials(m.name))}</div>`}
-            <h3${k(`members.${i}.name`)}>${esc(m.name)}</h3>
-            <p${k(`members.${i}.role`)}>${esc(m.role)}</p>
-          </div>`).join('')}
+          ${teamCards(s.members, 'members', k, ctx)}
         </div>
+        ${list(s.advisors).length ? `
+        <h3 class="team-subhead"${k('advisorsHeading')}>${esc(s.advisorsHeading || 'Advisors')}</h3>
+        <div class="team-grid">
+          ${teamCards(s.advisors, 'advisors', k, ctx)}
+        </div>` : ''}
       </div>
     </section>`,
 
