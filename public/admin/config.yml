@@ -224,6 +224,18 @@ _sections: &sections
             - { name: name, label: Name }
             - { name: role, label: Role }
             - { name: photo, label: Photo (square works best), widget: image, required: false }
+            - name: icon
+              label: Icon (shown when there is no photo; leave empty for initials)
+              widget: select
+              required: false
+              options:
+                - { label: Compass (leadership), value: compass }
+                - { label: Code brackets (technology), value: code }
+                - { label: Graduation cap (learning), value: learning }
+                - { label: Sliders (operations), value: operations }
+                - { label: Terminal (development), value: terminal }
+                - { label: Neural network (ML/AI), value: network }
+                - { label: Scales (legal), value: legal }
         - { name: advisorsHeading, label: Advisors heading, required: false, default: Advisors }
         - name: advisors
           label: Advisors
@@ -234,6 +246,18 @@ _sections: &sections
             - { name: name, label: Name }
             - { name: role, label: Role }
             - { name: photo, label: Photo (square works best), widget: image, required: false }
+            - name: icon
+              label: Icon (shown when there is no photo; leave empty for initials)
+              widget: select
+              required: false
+              options:
+                - { label: Compass (leadership), value: compass }
+                - { label: Code brackets (technology), value: code }
+                - { label: Graduation cap (learning), value: learning }
+                - { label: Sliders (operations), value: operations }
+                - { label: Terminal (development), value: terminal }
+                - { label: Neural network (ML/AI), value: network }
+                - { label: Scales (legal), value: legal }
         - *background
         - *anchor
 

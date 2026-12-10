@@ -60,6 +60,14 @@ const ICONS = {
   calendar: '<rect x="5" y="8" width="38" height="34" rx="3"/><path d="M5 17h38M14 4v8M34 4v8M12 25h4M22 25h4M32 25h4M12 33h4M22 33h4"/>',
   bell: '<path d="M12 34V22a12 12 0 0 1 24 0v12l4 4H8z"/><path d="M20 42a4 4 0 0 0 8 0"/>',
   star: '<path d="M24 5l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L24 33.7l-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8z"/>',
+  // Team roles
+  compass: '<circle cx="24" cy="24" r="19"/><path d="M24 10l5 14-5 14-5-14z"/><path d="M19 24h10"/><path d="M24 2v3M24 43v3M2 24h3M43 24h3"/>',
+  code: '<path d="M16 14L6 24l10 10M32 14l10 10-10 10M27 9l-6 30"/>',
+  learning: '<path d="M4 18l20-9 20 9-20 9z"/><path d="M12 22v10c0 3 5 6 12 6s12-3 12-6V22"/><path d="M44 18v12"/>',
+  operations: '<path d="M8 12h20M36 12h4M8 24h6M22 24h18M8 36h22M38 36h2"/><circle cx="32" cy="12" r="4"/><circle cx="18" cy="24" r="4"/><circle cx="34" cy="36" r="4"/>',
+  terminal: '<rect x="5" y="8" width="38" height="32" rx="3"/><path d="M5 16h38M13 24l6 5-6 5M23 34h10"/>',
+  network: '<path d="M10 14L24 8M10 14L24 24M10 14L24 40M10 34L24 8M10 34L24 24M10 34L24 40M24 8L38 24M24 24L38 24M24 40L38 24"/><circle cx="10" cy="14" r="3.5" fill="#fff"/><circle cx="10" cy="34" r="3.5" fill="#fff"/><circle cx="24" cy="8" r="3.5" fill="#fff"/><circle cx="24" cy="24" r="3.5" fill="#fff"/><circle cx="24" cy="40" r="3.5" fill="#fff"/><circle cx="38" cy="24" r="3.5" fill="#fff"/>',
+  legal: '<circle cx="24" cy="8" r="2"/><path d="M24 10v30M16 40h16M10 12h28M10 12L4 26M10 12l6 14M38 12l-6 14M38 12l6 14"/><path d="M4 26a6 6 0 0 0 12 0zM32 26a6 6 0 0 0 12 0z"/>',
 };
 const icon = (name) => `<svg class="step-icon" viewBox="0 0 48 48" aria-hidden="true">${ICONS[name] || ICONS.star}</svg>`;
 
@@ -88,7 +96,7 @@ const cards = (items, k, path) =>
 // ---------------- sections ----------------
 
 const teamCards = (people, field, k, ctx) => list(people).map((m, i) => `<div${k(`${field}.${i}`)}>
-            ${m.photo ? `<img class="avatar" src="${esc(ctx.img(m.photo))}" alt="${esc(m.name)}" width="120" height="120">` : `<div class="avatar" aria-hidden="true">${esc(initials(m.name))}</div>`}
+            ${m.photo ? `<img class="avatar" src="${esc(ctx.img(m.photo))}" alt="${esc(m.name)}" width="120" height="120">` : `<div class="avatar" aria-hidden="true"${k(`${field}.${i}.icon`)}>${m.icon ? icon(m.icon) : esc(initials(m.name))}</div>`}
             <h3${k(`${field}.${i}.name`)}>${esc(m.name)}</h3>
             <p${k(`${field}.${i}.role`)}>${esc(m.role)}</p>
           </div>`).join('');

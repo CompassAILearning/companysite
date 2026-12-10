@@ -293,6 +293,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.15; }
   display: grid; place-items: center; font-weight: 800; font-size: 2rem; color: var(--blue);
   background: linear-gradient(135deg, #dfe4fd, #bdf8de);
 }
+.avatar .step-icon { width: 60px; height: 60px; margin: 0; }
 .team-grid h3 { font-size: 1.125rem; }
 .team-grid p { margin: 4px 0 0; color: var(--muted); }
 .team-subhead { text-align: center; font-size: 1.5rem; margin: 64px 0 28px; }
