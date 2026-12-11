@@ -44,10 +44,15 @@ const inline = (text) =>
     const external = /^https?:/.test(url);
     return `<a href="${url}"${external ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
   });
-// Body text: blank line between paragraphs; a paragraph starting with "### " is a subheading.
+// Body text: blank line between paragraphs. A paragraph starting with "## " is a subheading
+// (use it when the section has no heading of its own), "### " a smaller one.
 const richText = (text) =>
   paragraphs(text)
-    .map((p) => (p.startsWith('### ') ? `<h3>${inline(p.slice(4).trim())}</h3>` : `<p>${inline(p)}</p>`))
+    .map((p) => {
+      if (p.startsWith('## ')) return `<h2 class="subhead">${inline(p.slice(3).trim())}</h2>`;
+      if (p.startsWith('### ')) return `<h3>${inline(p.slice(4).trim())}</h3>`;
+      return `<p>${inline(p)}</p>`;
+    })
     .join('');
 // First + last initial, ignoring titles and suffixes ("Dr. Dawn Williams" → DW, "Hyun Jin O" → HO).
 const HONORIFICS = /^(dr|mr|mrs|ms|mx|prof|esq|jr|sr|phd|md|ii|iii|iv)\.?$/i;

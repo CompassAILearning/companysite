@@ -7,14 +7,13 @@
   "sections": [
     {
       "type": "pageBanner",
-      "headline": "We've built the learning companion we wish we'd had",
-      "lead": "CompassAI creates tools that help learners progress toward content mastery. CourseCadence, our first product, turns a stack of syllabi into one personalized plan so students can focus on learning instead of logistics."
+      "eyebrow": "CompassAI started with a simple goal:",
+      "headline": "Build a learning companion for students"
     },
     {
       "type": "textImage",
       "background": "white",
-      "heading": "Our Company",
-      "body": "### Student need\n\nStudents are asked to manage more today than ever before: several courses, each with its own syllabus, deadlines and expectations, along with jobs, extracurricular activities, family and a social life. This can quickly become overwhelming. Students turn to planners, calendars or even simple sticky notes, but quickly discover that no single tool meets all their needs.\n\nCompassAI started with a simple goal: build the learning companion for students that we couldn't find. We design with students, not just for them. Every tool and feature starts from real conversations about what makes college hard and what students need on their learning journey.\n\n### Company mission\n\nCompassAI empowers students to successfully navigate their learning journey with web-based intelligent software applications. These tools act as a personal education assistant, helping students build skills like organization, time management, task management, studying and more.\n\n### Products\n\nCourseCadence, the company's first product, is an adaptive academic assistant that helps students manage coursework and college life with personalized plans that reduce stress and improve outcomes. College students can use CourseCadence to turn a stack of syllabi into a personalized plan so they can focus on learning instead of logistics.\n\nCourseCadence works by transforming course material into intelligent, personalized study plans. Students get an assistant that helps them organize every milestone, build deep preparation and progress from their first engagement to mastery of their course subject matter. [Learn more](https://www.coursecadence.com/)\n\nWe believe no student should have to work all of that out alone. Our mission with CourseCadence is to give every student a calm, clear view of what's next and a plan that adapts when life happens.",
+      "body": "## Student need\n\nStudents are asked to manage more today than ever before: several courses, each with its own syllabus, deadlines and expectations, along with jobs, extracurricular activities, family and a social life. This can quickly become overwhelming. Students turn to planners, calendars or even simple sticky notes, but quickly discover that no single tool meets all their needs.\n\nCompassAI started with a simple goal: build the learning companion for students that we couldn't find. We design with students, not just for them. Every tool and feature starts from real conversations about what makes college hard and what students need on their learning journey.\n\n## Company mission\n\nCompassAI empowers students to successfully navigate their learning journey with web-based intelligent software applications. These tools act as their personal education assistant to help students acquire and build skills like organization, time management, task management, studying and more.\n\n## Products\n\nCourseCadence, the company's first product, is an adaptive academic assistant that helps students manage coursework and college life with personalized plans that reduce stress and improve outcomes. College students can use CourseCadence to turn a stack of syllabi into their personalized plan so they can focus on learning instead of logistics. Students get an assistant that helps them organize every milestone and guides them from their first engagement to mastery of their course subject matter. [Learn more](https://www.coursecadence.com/)\n\nWe believe no student should have to work all of that out alone. Our mission with CourseCadence is to give every student a calm, clear view of what's next and a plan that adapts when life happens.",
       "image": "/assets/img/hero.png",
       "imageAlt": "Students working in a college classroom",
       "imageSide": "right"
@@ -28,7 +27,7 @@
       "cards": [
         {
           "title": "Students first",
-          "body": "We build for the student's long-term success, not for screen time.",
+          "body": "Build for the student's long-term success, not for screen time.",
           "example": "A good day in CourseCadence is one where a student opens it, knows what to do and then quickly gets back to their life.",
           "color": "blue"
         },
@@ -41,7 +40,7 @@
         {
           "title": "Privacy by default",
           "body": "A student's schedule and coursework belong to them.",
-          "example": "CourseCadence collects only the data it needs to build a student's plan and will never sell student data.",
+          "example": "CourseCadence collects only the data it needs to build a student's plan and never sells student data.",
           "color": "amber"
         }
       ]
