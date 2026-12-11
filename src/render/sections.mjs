@@ -38,6 +38,22 @@ const esc = (v) =>
     .replace(/'/g, '&#39;');
 const list = (v) => (Array.isArray(v) ? v : []);
 const paragraphs = (text) => String(text || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+// Escapes text, then turns [label](https://…) into links. Only http(s), mailto and site-relative URLs.
+const inline = (text) =>
+  esc(text).replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:|\/)[^)\s]+)\)/g, (_, label, url) => {
+    const external = /^https?:/.test(url);
+    return `<a href="${url}"${external ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
+  });
+// Body text: blank line between paragraphs. A paragraph starting with "## " is a subheading
+// (use it when the section has no heading of its own), "### " a smaller one.
+const richText = (text) =>
+  paragraphs(text)
+    .map((p) => {
+      if (p.startsWith('## ')) return `<h2 class="subhead">${inline(p.slice(3).trim())}</h2>`;
+      if (p.startsWith('### ')) return `<h3>${inline(p.slice(4).trim())}</h3>`;
+      return `<p>${inline(p)}</p>`;
+    })
+    .join('');
 // First + last initial, ignoring titles and suffixes ("Dr. Dawn Williams" → DW, "Hyun Jin O" → HO).
 const HONORIFICS = /^(dr|mr|mrs|ms|mx|prof|esq|jr|sr|phd|md|ii|iii|iv)\.?$/i;
 const initials = (name = '') => {
@@ -89,6 +105,7 @@ const cards = (items, k, path) =>
       (c, i) => `<article class="feature-card feature-${esc(c.color || 'blue')}"${k(`${path}.${i}`)}>
         <h3${k(`${path}.${i}.title`)}>${esc(c.title)}</h3>
         <p${k(`${path}.${i}.body`)}>${esc(c.body)}</p>
+        ${c.example ? `<p class="card-example"${k(`${path}.${i}.example`)}><strong>Example:</strong> ${esc(c.example)}</p>` : ''}
       </article>`,
     )
     .join('');
@@ -177,7 +194,7 @@ const SECTIONS = {
       <div class="container two-col${s.imageSide === 'left' ? ' image-left' : ''}">
         <div>
           ${s.heading ? `<h2${k('heading')}>${esc(s.heading)}</h2>` : ''}
-          ${s.body ? `<div${k('body')}>${paragraphs(s.body).map((p) => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
+          ${s.body ? `<div${k('body')}>${richText(s.body)}</div>` : ''}
           ${list(s.checklist).length ? checklist(s.checklist, k, 'checklist', 'checklist-dark') : ''}
         </div>
         ${s.image ? `<div class="media-card"${k('image')}><img src="${esc(ctx.img(s.image))}" alt="${esc(s.imageAlt)}" width="724" height="483"></div>` : '<div></div>'}
