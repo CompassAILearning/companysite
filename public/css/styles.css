@@ -269,11 +269,15 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.15; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
 .two-col h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; margin-bottom: 20px; }
 .two-col p { font-size: 1.125rem; margin: 0 0 16px; }
+.two-col h3 { font-size: 1.25rem; font-weight: 700; margin: 24px 0 8px; }
+.two-col h2 + div > h3:first-child { margin-top: 0; }
+.two-col p a { color: var(--blue); font-weight: 600; text-decoration: underline; }
 .media-card { border-radius: var(--radius); overflow: hidden; box-shadow: 0 0 40px rgba(var(--blue-rgb), .25); }
 .media-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 
 .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .card-grid .feature-card p { font-size: 1.0625rem; }
+.feature-card p.card-example { margin-top: 14px; }
 
 /* Testimonials */
 .quote-card {
