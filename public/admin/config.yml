@@ -131,6 +131,7 @@ _sections: &sections
           fields:
             - { name: title, label: Title }
             - { name: body, label: Text, widget: text }
+            - { name: example, label: Example (optional), widget: text, required: false }
             - *card_color
         - *background
         - *anchor
@@ -178,7 +179,7 @@ _sections: &sections
       summary: "Text + image: {{fields.heading}}"
       fields:
         - *heading
-        - { name: body, label: Text, widget: text, required: false, hint: "Leave a blank line between paragraphs" }
+        - { name: body, label: Text, widget: text, required: false, hint: "Leave a blank line between paragraphs. Start a paragraph with ## for a subheading (### for a smaller one). Links: [label](https://example.com)" }
         - { name: checklist, label: Checklist (optional), widget: list, required: false, field: { name: item, label: Item } }
         - { name: image, label: Image, widget: image, required: false }
         - { name: imageAlt, label: Image description (for screen readers), required: false }
