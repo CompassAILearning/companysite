@@ -45,12 +45,22 @@ const inline = (text) =>
     return `<a href="${url}"${external ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
   });
 // Body text: blank line between paragraphs. A paragraph starting with "## " is a subheading
-// (use it when the section has no heading of its own), "### " a smaller one.
-const richText = (text) =>
+// (use it when the section has no heading of its own), "### " a smaller one, and a paragraph that is
+// only ![description](/path/to/image) shows that image (e.g. a product logo); wrap it as
+// [![description](/path/to/image)](https://…) to make the image a link.
+const richText = (text, ctx) =>
   paragraphs(text)
     .map((p) => {
       if (p.startsWith('## ')) return `<h2 class="subhead">${inline(p.slice(3).trim())}</h2>`;
       if (p.startsWith('### ')) return `<h3>${inline(p.slice(4).trim())}</h3>`;
+      // ![description](/image) or, to make it a link, [![description](/image)](https://…)
+      const img = p.match(/^(\[)?!\[([^\]]*)\]\(((?:https?:\/\/|\/)[^)\s]+)\)(?:\]\(((?:https?:\/\/|mailto:|\/)[^)\s]+)\))?$/);
+      if (img && Boolean(img[1]) === Boolean(img[4])) {
+        const tag = `<img src="${esc(ctx.img(img[3]))}" alt="${esc(img[2])}">`;
+        if (!img[4]) return `<p class="body-image">${tag}</p>`;
+        const external = /^https?:/.test(img[4]);
+        return `<p class="body-image"><a href="${esc(img[4])}"${external ? ' target="_blank" rel="noopener"' : ''}>${tag}</a></p>`;
+      }
       return `<p>${inline(p)}</p>`;
     })
     .join('');
@@ -194,7 +204,7 @@ const SECTIONS = {
       <div class="container two-col${s.imageSide === 'left' ? ' image-left' : ''}">
         <div>
           ${s.heading ? `<h2${k('heading')}>${esc(s.heading)}</h2>` : ''}
-          ${s.body ? `<div${k('body')}>${richText(s.body)}</div>` : ''}
+          ${s.body ? `<div${k('body')}>${richText(s.body, ctx)}</div>` : ''}
           ${list(s.checklist).length ? checklist(s.checklist, k, 'checklist', 'checklist-dark') : ''}
         </div>
         ${s.video ? `<div class="video-card"><div class="video-frame" data-autoplay-video${k('video')}>
@@ -359,8 +369,12 @@ export function renderHeader(h = {}, ctx) {
       <a href="/" class="brand" aria-label="Home"${k('logo')}>
         <img src="${esc(ctx.img(h.logo || '/assets/img/logo.png'))}" alt="${esc(h.logoAlt || 'Home')}" width="300" height="60">
       </a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
-      <nav id="site-nav" class="site-nav" aria-label="Main"${k('links')}>${links}${cta}</nav>
+      ${h.sectionMenu ? `<div class="section-menu" data-section-menu hidden>
+        <label for="section-menu" class="visually-hidden">Jump to a section</label>
+        <select id="section-menu"${k('sectionMenu')}><option value="" selected>Home</option></select>
+      </div>` : ''}
+      ${links || cta ? `<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Main"${k('links')}>${links}${cta}</nav>` : ''}
     </div>
   </header>`;
 }
