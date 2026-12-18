@@ -1,20 +1,22 @@
-// Mobile navigation toggle
+// Mobile navigation toggle (the header leaves the menu out when it has no links)
 const toggle = document.querySelector(".nav-toggle");
 const nav = document.getElementById("site-nav");
 
-toggle.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
-  toggle.setAttribute("aria-expanded", String(open));
-  toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-});
+if (toggle && nav) {
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
 
-nav.addEventListener("click", (e) => {
-  if (e.target.tagName === "A") {
-    nav.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Open menu");
-  }
-});
+  nav.addEventListener("click", (e) => {
+    if (e.target.tagName === "A") {
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open menu");
+    }
+  });
+}
 
 // Product video (same player as coursecadence.com): a silent loop that plays on its own unless
 // the visitor prefers reduced motion; the play and pause buttons control it either way.
