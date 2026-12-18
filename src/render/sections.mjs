@@ -371,7 +371,7 @@ export function renderHeader(h = {}, ctx) {
       </a>
       ${h.sectionMenu ? `<div class="section-menu" data-section-menu hidden>
         <label for="section-menu" class="visually-hidden">Jump to a section</label>
-        <select id="section-menu"${k('sectionMenu')}><option value="" disabled selected>Jump to section</option></select>
+        <select id="section-menu"${k('sectionMenu')}><option value="" selected>Home</option></select>
       </div>` : ''}
       ${links || cta ? `<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
       <nav id="site-nav" class="site-nav" aria-label="Main"${k('links')}>${links}${cta}</nav>` : ''}

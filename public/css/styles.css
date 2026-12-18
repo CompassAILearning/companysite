@@ -95,13 +95,14 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.15; }
 .section-menu[hidden] { display: none; }
 .section-menu select {
   appearance: none; -webkit-appearance: none; cursor: pointer;
-  font: 600 1rem var(--font); color: var(--navy); max-width: 46vw; text-overflow: ellipsis;
-  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232462eb' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 16px;
-  border: 1px solid rgba(var(--blue-rgb), .3); border-radius: 999px; padding: 10px 42px 10px 18px;
-  transition: border-color .2s, box-shadow .2s;
+  font: 700 1.0625rem var(--font); color: var(--navy); max-width: 46vw; text-overflow: ellipsis;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232462eb' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 16px;
+  border: 0; border-radius: 999px; padding: 8px 40px 8px 18px;
+  transition: background-color .2s, box-shadow .2s;
 }
-.section-menu select:hover { border-color: var(--blue); }
-.section-menu select:focus-visible { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(var(--blue-rgb), .25); }
+.section-menu select:hover { background-color: var(--gray-bg); }
+.section-menu select:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--blue-rgb), .35); }
+.section-menu option { font-weight: 600; color: var(--navy); background: var(--white); }
 .section-menu + .nav-toggle, .section-menu + .site-nav { margin-left: 24px; }
 main section[id] { scroll-margin-top: 92px; }
 .visually-hidden {
@@ -255,7 +256,7 @@ main section[id] { scroll-margin-top: 92px; }
   .header-inner { height: 76px; }
   .brand img { width: 180px; }
   main section[id] { scroll-margin-top: 76px; }
-  .section-menu select { font-size: .9375rem; padding: 8px 36px 8px 14px; background-position: right 12px center; }
+  .section-menu select { font-size: 1rem; padding: 8px 34px 8px 12px; background-position: right 10px center; }
 }
 
 @media (max-width: 640px) {

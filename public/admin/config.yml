@@ -428,7 +428,7 @@ collections:
               - { label: Logo left, links right, value: split }
               - { label: Logo centered above links, value: centered }
           - { name: links, label: Navigation links, <<: *link_list }
-          - { name: sectionMenu, label: Show a "Jump to section" menu, widget: boolean, default: false, required: false, hint: "A drop-down in the header listing every section that has a link name (Section link name), and following along as visitors scroll." }
+          - { name: sectionMenu, label: Show a "Jump to section" menu, widget: boolean, default: false, required: false, hint: "A drop-down in the header with Home and every section that has a link name (Section link name), and following along as visitors scroll." }
           - name: cta
             label: Header button
             widget: object

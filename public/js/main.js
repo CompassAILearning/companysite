@@ -18,8 +18,9 @@ if (toggle && nav) {
   });
 }
 
-// "Jump to section" menu in the header: lists every section that has an id (its link name) by
-// its heading, scrolls there when one is picked, and follows along as the visitor scrolls.
+// "Jump to section" menu in the header: "Home" (the top of the page) and then every section that
+// has an id (its link name) by its heading. Picking one scrolls there, and the menu follows along
+// as the visitor scrolls.
 const sectionMenu = document.querySelector("[data-section-menu]");
 if (sectionMenu) {
   const select = sectionMenu.querySelector("select");
@@ -30,30 +31,49 @@ if (sectionMenu) {
 
   sections.forEach(({ el, title }) => select.add(new Option(title, el.id)));
 
+  // A drop-down is as wide as its longest option; size it to the one showing so the arrow sits
+  // right after the text.
+  const measure = document.createElement("canvas").getContext("2d");
+  const fit = () => {
+    const cs = getComputedStyle(select);
+    measure.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const text = select.selectedOptions[0]?.text || "";
+    const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+    select.style.width = `${Math.ceil(measure.measureText(text).width + pad) + 2}px`;
+  };
+
   if (sections.length > 1) {
     sectionMenu.hidden = false;
 
     select.addEventListener("change", () => {
-      const target = document.getElementById(select.value);
-      if (!target) return;
-      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
-      history.replaceState(null, "", `#${target.id}`);
+      fit();
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      const target = select.value && document.getElementById(select.value);
+      if (target) {
+        target.scrollIntoView({ behavior, block: "start" });
+        history.replaceState(null, "", `#${target.id}`);
+      } else {
+        window.scrollTo({ top: 0, behavior });
+        history.replaceState(null, "", location.pathname + location.search);
+      }
     });
 
     // The current section is the last one whose top has passed a line a little below the header.
-    // Before the first section the menu shows its "Jump to section" prompt.
+    // At the very top of the page, or before the first section, the menu shows "Home".
     const update = () => {
       const line = (header ? header.offsetHeight : 0) + window.innerHeight * 0.25;
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       let current = atBottom ? sections[sections.length - 1] : null;
-      if (!current) {
+      if (!current && window.scrollY > 40) {
         for (const s of sections) {
           if (s.el.getBoundingClientRect().top <= line) current = s;
         }
       }
-      if (current) select.value = current.el.id;
-      else select.selectedIndex = 0;
+      const value = current ? current.el.id : "";
+      if (select.value !== value) {
+        select.value = value;
+        fit();
+      }
     };
     let ticking = false;
     const onScroll = () => {
@@ -65,7 +85,13 @@ if (sectionMenu) {
       });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", () => {
+      fit();
+      onScroll();
+    });
+    // Refit once the web font has loaded, as it changes the text width.
+    document.fonts?.ready.then(fit);
+    fit();
     update();
   }
 }
