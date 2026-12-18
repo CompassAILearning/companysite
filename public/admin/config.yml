@@ -190,6 +190,14 @@ _sections: &sections
           options:
             - { label: Right, value: right }
             - { label: Left, value: left }
+        - name: imageFit
+          label: Image shape
+          widget: select
+          default: crop
+          required: false
+          options:
+            - { label: "Crop to 4:3", value: crop }
+            - { label: Show the whole image, value: full }
         - *background
         - *anchor
 

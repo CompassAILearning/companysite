@@ -197,7 +197,7 @@ const SECTIONS = {
           ${s.body ? `<div${k('body')}>${richText(s.body)}</div>` : ''}
           ${list(s.checklist).length ? checklist(s.checklist, k, 'checklist', 'checklist-dark') : ''}
         </div>
-        ${s.image ? `<div class="media-card"${k('image')}><img src="${esc(ctx.img(s.image))}" alt="${esc(s.imageAlt)}" width="724" height="483"></div>` : '<div></div>'}
+        ${s.image ? `<div class="media-card${s.imageFit === 'full' ? ' media-full' : ''}"${k('image')}><img src="${esc(ctx.img(s.image))}" alt="${esc(s.imageAlt)}" width="724" height="483"></div>` : '<div></div>'}
       </div>
     </section>`,
 
