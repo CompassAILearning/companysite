@@ -266,7 +266,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.15; }
   display: inline-block; font-weight: 700; font-size: .9375rem; letter-spacing: .06em; text-transform: uppercase;
   color: var(--blue); background: var(--white); padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
 }
-.page-hero h1 { font-size: clamp(2.25rem, 4.4vw, 3.5rem); font-weight: 800; max-width: 18em; margin: 0 auto; letter-spacing: -0.01em; }
+.page-hero h1 { font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 800; max-width: 22em; margin: 0 auto; letter-spacing: -0.01em; }
 .page-hero .lead { margin: 24px auto 0; }
 
 .section { padding: 80px 0; }
