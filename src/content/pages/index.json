@@ -6,6 +6,10 @@
   },
   "sections": [
     {
+      "type": "pageBanner",
+      "headline": "Building a learning companion for students"
+    },
+    {
       "type": "textImage",
       "background": "white",
       "body": "## Student need\n\nStudents are asked to manage more today than ever before: several courses, each with its own syllabus, deadlines and expectations, along with jobs, extracurricular activities, family and a social life. This can quickly become overwhelming. Students turn to planners, calendars or even simple sticky notes, but quickly discover that no single tool meets all their needs.\n\nCompassAI started with a simple goal: build the learning companion for students that we couldn't find. We design with students, not just for them. Every tool and feature starts from real conversations about what makes college hard and what students need on their learning journey.",
