@@ -197,7 +197,11 @@ const SECTIONS = {
           ${s.body ? `<div${k('body')}>${richText(s.body)}</div>` : ''}
           ${list(s.checklist).length ? checklist(s.checklist, k, 'checklist', 'checklist-dark') : ''}
         </div>
-        ${s.image ? `<div class="media-card"${k('image')}><img src="${esc(ctx.img(s.image))}" alt="${esc(s.imageAlt)}" width="724" height="483"></div>` : '<div></div>'}
+        ${s.video ? `<div class="video-card"><div class="video-frame" data-autoplay-video${k('video')}>
+          <video src="${esc(ctx.img(s.video))}"${s.image ? ` poster="${esc(ctx.img(s.image))}"` : ''} muted loop playsinline preload="metadata" width="724" height="483" aria-label="${esc(s.imageAlt)}"></video>
+          <button class="play-btn" type="button" aria-label="Play video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          <button class="pause-btn" type="button" aria-label="Pause video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+        </div></div>` : s.image ? `<div class="media-card${s.imageFit === 'full' ? ' media-full' : ''}"${k('image')}><img src="${esc(ctx.img(s.image))}" alt="${esc(s.imageAlt)}" width="724" height="483"></div>` : '<div></div>'}
       </div>
     </section>`,
 

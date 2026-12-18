@@ -16,6 +16,28 @@ nav.addEventListener("click", (e) => {
   }
 });
 
+// Product video (same player as coursecadence.com): a silent loop that plays on its own unless
+// the visitor prefers reduced motion; the play and pause buttons control it either way.
+document.querySelectorAll("[data-autoplay-video]").forEach((frame) => {
+  const video = frame.querySelector("video");
+  const play = frame.querySelector(".play-btn");
+  const pause = frame.querySelector(".pause-btn");
+  const sync = () => {
+    play.hidden = !video.paused;
+    pause.hidden = video.paused;
+  };
+  video.addEventListener("play", sync);
+  video.addEventListener("pause", sync);
+  play.addEventListener("click", () => {
+    video.play().catch(() => {});
+  });
+  pause.addEventListener("click", () => video.pause());
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    video.play().catch(sync);
+  }
+  sync();
+});
+
 // Sign-up form: client-side validation only.
 // TODO: POST to the real sign-up endpoint once the backend exists.
 const form = document.getElementById("signup-form");
