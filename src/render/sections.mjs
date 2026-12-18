@@ -45,12 +45,15 @@ const inline = (text) =>
     return `<a href="${url}"${external ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
   });
 // Body text: blank line between paragraphs. A paragraph starting with "## " is a subheading
-// (use it when the section has no heading of its own), "### " a smaller one.
-const richText = (text) =>
+// (use it when the section has no heading of its own), "### " a smaller one, and a paragraph that is
+// only ![description](/path/to/image) shows that image (e.g. a product logo).
+const richText = (text, ctx) =>
   paragraphs(text)
     .map((p) => {
       if (p.startsWith('## ')) return `<h2 class="subhead">${inline(p.slice(3).trim())}</h2>`;
       if (p.startsWith('### ')) return `<h3>${inline(p.slice(4).trim())}</h3>`;
+      const img = p.match(/^!\[([^\]]*)\]\(((?:https?:\/\/|\/)[^)\s]+)\)$/);
+      if (img) return `<p class="body-image"><img src="${esc(ctx.img(img[2]))}" alt="${esc(img[1])}"></p>`;
       return `<p>${inline(p)}</p>`;
     })
     .join('');
@@ -194,7 +197,7 @@ const SECTIONS = {
       <div class="container two-col${s.imageSide === 'left' ? ' image-left' : ''}">
         <div>
           ${s.heading ? `<h2${k('heading')}>${esc(s.heading)}</h2>` : ''}
-          ${s.body ? `<div${k('body')}>${richText(s.body)}</div>` : ''}
+          ${s.body ? `<div${k('body')}>${richText(s.body, ctx)}</div>` : ''}
           ${list(s.checklist).length ? checklist(s.checklist, k, 'checklist', 'checklist-dark') : ''}
         </div>
         ${s.video ? `<div class="video-card"><div class="video-frame" data-autoplay-video${k('video')}>

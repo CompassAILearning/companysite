@@ -284,6 +284,8 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.15; }
 .two-col h2.subhead { font-size: 1.5rem; }
 .two-col h2 + div > h3:first-child, .two-col div > .subhead:first-child { margin-top: 0; }
 .two-col p a { color: var(--blue); font-weight: 600; text-decoration: underline; }
+.two-col p.body-image { margin: 4px 0 16px; }
+.two-col p.body-image img { height: 44px; width: auto; }
 .media-card { border-radius: var(--radius); overflow: hidden; box-shadow: 0 0 40px rgba(var(--blue-rgb), .25); }
 .media-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .media-card.media-full img { aspect-ratio: auto; }
