@@ -17,8 +17,8 @@
       "type": "textImage",
       "background": "gray",
       "body": "## Company mission\n\nCompassAI empowers students to successfully navigate their learning journey with web-based intelligent software applications. These tools act as their personal education assistant to help students acquire and build skills like organization, time management, task management, studying and more.",
-      "image": "/assets/img/growth-compass.png",
-      "imageAlt": "CompassAI graphic: \"Every learner deserves a compass.\" A path climbs through Remember, Understand, Apply, Analyze, Evaluate and Create to a compass pointing to Mastery.",
+      "image": "/assets/img/learner-climbing.png",
+      "imageAlt": "CompassAI graphic: \"Every learner deserves a compass.\" A student with a backpack climbs steps labeled Remember, Understand, Apply, Analyze, Evaluate and Create toward a compass pointing to Mastery.",
       "imageSide": "left",
       "imageFit": "full"
     },
