@@ -18,6 +18,58 @@ if (toggle && nav) {
   });
 }
 
+// "Jump to section" menu in the header: lists every section that has an id (its link name) by
+// its heading, scrolls there when one is picked, and follows along as the visitor scrolls.
+const sectionMenu = document.querySelector("[data-section-menu]");
+if (sectionMenu) {
+  const select = sectionMenu.querySelector("select");
+  const header = document.querySelector(".site-header");
+  const sections = [...document.querySelectorAll("main section[id]")]
+    .map((el) => ({ el, title: el.querySelector("h2")?.textContent.trim() }))
+    .filter((s) => s.title);
+
+  sections.forEach(({ el, title }) => select.add(new Option(title, el.id)));
+
+  if (sections.length > 1) {
+    sectionMenu.hidden = false;
+
+    select.addEventListener("change", () => {
+      const target = document.getElementById(select.value);
+      if (!target) return;
+      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+      history.replaceState(null, "", `#${target.id}`);
+    });
+
+    // The current section is the last one whose top has passed a line a little below the header.
+    // Before the first section the menu shows its "Jump to section" prompt.
+    const update = () => {
+      const line = (header ? header.offsetHeight : 0) + window.innerHeight * 0.25;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let current = atBottom ? sections[sections.length - 1] : null;
+      if (!current) {
+        for (const s of sections) {
+          if (s.el.getBoundingClientRect().top <= line) current = s;
+        }
+      }
+      if (current) select.value = current.el.id;
+      else select.selectedIndex = 0;
+    };
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        update();
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  }
+}
+
 // Product video (same player as coursecadence.com): a silent loop that plays on its own unless
 // the visitor prefers reduced motion; the play and pause buttons control it either way.
 document.querySelectorAll("[data-autoplay-video]").forEach((frame) => {

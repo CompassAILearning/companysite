@@ -369,6 +369,10 @@ export function renderHeader(h = {}, ctx) {
       <a href="/" class="brand" aria-label="Home"${k('logo')}>
         <img src="${esc(ctx.img(h.logo || '/assets/img/logo.png'))}" alt="${esc(h.logoAlt || 'Home')}" width="300" height="60">
       </a>
+      ${h.sectionMenu ? `<div class="section-menu" data-section-menu hidden>
+        <label for="section-menu" class="visually-hidden">Jump to a section</label>
+        <select id="section-menu"${k('sectionMenu')}><option value="" disabled selected>Jump to section</option></select>
+      </div>` : ''}
       ${links || cta ? `<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
       <nav id="site-nav" class="site-nav" aria-label="Main"${k('links')}>${links}${cta}</nav>` : ''}
     </div>

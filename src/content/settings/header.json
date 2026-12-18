@@ -3,6 +3,7 @@
   "logoAlt": "CompassAI",
   "layout": "split",
   "links": [],
+  "sectionMenu": true,
   "cta": {
     "show": false,
     "label": "Start free trial",
