@@ -93,31 +93,31 @@
         {
           "name": "Keithe Williams",
           "role": "Co-Founder & CEO",
-          "photo": "",
+          "photo": "/assets/img/team/keithe-williams.webp",
           "icon": "compass"
         },
         {
           "name": "Juanya Williams",
           "role": "Co-Founder & CTO",
-          "photo": "",
+          "photo": "/assets/img/team/juanya-williams.webp",
           "icon": "code"
         },
         {
           "name": "Dawn Williams, PhD.",
           "role": "Chief Learning Officer",
-          "photo": "",
+          "photo": "/assets/img/team/dawn-williams.webp",
           "icon": "learning"
         },
         {
           "name": "Hyun Jin Oh",
           "role": "Head of Operations",
-          "photo": "",
+          "photo": "/assets/img/team/hyun-jin-oh.webp",
           "icon": "operations"
         },
         {
           "name": "Darrell Toney",
           "role": "Lead Developer",
-          "photo": "",
+          "photo": "/assets/img/team/darrell-toney.webp",
           "icon": "terminal"
         }
       ],
@@ -126,13 +126,13 @@
         {
           "name": "Stephen Vanterpool",
           "role": "ML/LLM Advisor",
-          "photo": "",
+          "photo": "/assets/img/team/stephen-vanterpool.webp",
           "icon": "network"
         },
         {
           "name": "Adrienne Williams, Esq.",
           "role": "Legal Advisor",
-          "photo": "",
+          "photo": "/assets/img/team/adrienne-williams.webp",
           "icon": "legal"
         }
       ]

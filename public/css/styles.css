@@ -334,6 +334,7 @@ main section[id] { scroll-margin-top: 92px; }
   display: grid; place-items: center; font-weight: 800; font-size: 2rem; color: var(--blue);
   background: linear-gradient(135deg, #dfe4fd, #bdf8de);
 }
+img.avatar { object-fit: cover; }
 .avatar .step-icon { width: 60px; height: 60px; margin: 0; }
 .team-grid h3 { font-size: 1.125rem; }
 .team-grid p { margin: 4px 0 0; color: var(--muted); }
