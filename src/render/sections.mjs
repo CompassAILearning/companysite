@@ -122,8 +122,15 @@ const cards = (items, k, path) =>
 
 // ---------------- sections ----------------
 
+// A person with a bio gets a button around the picture; styles.css shows the bio on hover and
+// keyboard focus, main.js adds tap, Escape and keeping the popup on screen.
+const withBio = (avatar, m, path, k) => {
+  if (!m.bio) return avatar;
+  const id = `bio-${path.replace('.', '-')}`;
+  return `<div class="bio"><button type="button" class="bio-trigger" aria-label="About ${esc(m.name)}" aria-describedby="${id}">${avatar}</button><div class="bio-pop" role="tooltip" id="${id}"${k(`${path}.bio`)}>${paragraphs(m.bio).map((p) => `<p>${esc(p)}</p>`).join('')}</div></div>`;
+};
 const teamCards = (people, field, k, ctx) => list(people).map((m, i) => `<div${k(`${field}.${i}`)}>
-            ${m.photo ? `<img class="avatar" src="${esc(ctx.img(m.photo))}" alt="${esc(m.name)}" width="120" height="120">` : `<div class="avatar" aria-hidden="true"${k(`${field}.${i}.icon`)}>${m.icon ? icon(m.icon) : esc(initials(m.name))}</div>`}
+            ${withBio(m.photo ? `<img class="avatar" src="${esc(ctx.img(m.photo))}" alt="${esc(m.name)}" width="120" height="120">` : `<span class="avatar" aria-hidden="true"${k(`${field}.${i}.icon`)}>${m.icon ? icon(m.icon) : esc(initials(m.name))}</span>`, m, `${field}.${i}`, k)}
             <h3${k(`${field}.${i}.name`)}>${esc(m.name)}</h3>
             <p${k(`${field}.${i}.role`)}>${esc(m.role)}</p>
           </div>`).join('');
