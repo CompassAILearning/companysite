@@ -94,7 +94,7 @@
           "name": "Keithe Williams",
           "role": "Co-Founder & CEO",
           "photo": "/assets/img/team/keithe-williams.webp",
-          "bio": "Keithe Williams is cofounder and CEO of CompassAI. A U.S. Air Force veteran, he has spent more than 20 years building technical learning programs at Google, Microsoft, a national tech education nonprofit and high-growth startups, and as a computer science teacher. He holds an MBA from Kennesaw State University and Google Cloud and AWS certifications in generative AI and cloud architecture.",
+          "bio": "Keithe Williams is the co-founder and CEO of CompassAI. A U.S. Air Force veteran, he has spent more than 20 years building technical learning programs at Google, Microsoft, a national tech education nonprofit, and high-growth startups, and has also worked as a computer science teacher. He holds an MBA from Kennesaw State University, along with Google Cloud and AWS certifications in generative AI and cloud architecture.",
           "icon": "compass"
         },
         {
@@ -107,7 +107,7 @@
           "name": "Dawn Williams, PhD.",
           "role": "Chief Learning Officer",
           "photo": "/assets/img/team/dawn-williams.webp",
-          "bio": "With more than 25 years of professional experience, Dr. Dawn Williams brings extensive expertise in education, research, and human development. Her career encompasses teaching and research across elementary and higher education, along with experience supporting adult learners and working professionals. This breadth of experience provides a strong foundation for understanding how individuals learn, develop, and succeed across educational and professional environments.\n\nDr. Williams holds a PhD in Educational Policy, Organizations, and Leadership from the University of Washington, a Master of Education in Human Development and Psychology from Harvard University, and two bachelor's degrees from the University of Michigan in Elementary Education and African & African American Studies.",
+          "bio": "Dr. Dawn Williams brings more than 25 years of experience in education, research, and human development. Her career spans teaching and research in elementary and higher education, as well as supporting adult learners and working professionals. This breadth of experience gives her a strong understanding of how people learn, develop, and succeed in educational and professional settings.\n\nShe holds a PhD in Educational Policy, Organizations, and Leadership from the University of Washington, a Master of Education in Human Development and Psychology from Harvard University, and two bachelor's degrees from the University of Michigan, in Elementary Education and in African & African American Studies.",
           "icon": "learning"
         },
         {
@@ -120,7 +120,7 @@
           "name": "Darrell Toney",
           "role": "Lead Developer",
           "photo": "/assets/img/team/darrell-toney.webp",
-          "bio": "Darrell Toney leads software architecture and development at CompassAI. He works with the team to turn complex business requirements into software that’s easy to use and can grow with the organization. He’s also the founder of Concrete Kreative, a technology consulting firm specializing in digital product development and business process automation.",
+          "bio": "Darrell Toney leads software architecture and development at CompassAI. He works with the team to turn complex business requirements into software that is easy to use and can grow with the organization. He is also the founder of Concrete Kreative, a technology consulting firm specializing in digital product development and business process automation.",
           "icon": "terminal"
         }
       ],
@@ -136,7 +136,7 @@
           "name": "Adrienne Williams, Esq.",
           "role": "Legal Advisor",
           "photo": "/assets/img/team/adrienne-williams.webp",
-          "bio": "With over 20 years of experience providing strategic legal and business guidance to Fortune 500 technology companies, entertainment companies, and technology start-ups, Adrienne has counseled on intellectual property, AI, privacy and data uses, commercial products and sales, compliance strategies, digital transformation, multi-channel marketing and advertising and monetization strategies.\n\nFormerly, as Director, Associate General Counsel of WhatsApp Business, Adrienne led its global product team and counseled executives on business development, monetization strategy, privacy, competition law, compliance, and data use. Prior to joining Meta, Adrienne served as Assistant General Counsel at Microsoft, where she focused on the acceleration of digital transformation of enterprise customers spanning key industry verticals.",
+          "bio": "Adrienne Williams has more than 20 years of experience providing strategic legal and business guidance to Fortune 500 technology companies, entertainment companies, and technology startups. She has advised on intellectual property, AI, privacy and data use, commercial products and sales, compliance, digital transformation, multi-channel marketing and advertising, and monetization.\n\nAs Director and Associate General Counsel for WhatsApp Business at Meta, she led the global product team and counseled executives on business development, monetization strategy, privacy, competition law, compliance, and data use. Before joining Meta, she was Assistant General Counsel at Microsoft, where she focused on accelerating digital transformation for enterprise customers across key industries.",
           "icon": "legal"
         }
       ]
