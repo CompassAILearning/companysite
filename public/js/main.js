@@ -141,8 +141,16 @@ bios.forEach((bio) => {
     pop.style.setProperty("--bio-max", `${Math.max(160, up ? above : below)}px`);
   };
   const reset = () => bio.classList.remove("closed");
-  bio.addEventListener("pointerenter", place);
-  bio.addEventListener("pointerleave", reset);
+  // Go by the pointer in use: some touchscreen laptops report that they cannot hover, which turns
+  // off the hover rule in the stylesheet even when a mouse is being used.
+  bio.addEventListener("pointerenter", (e) => {
+    place();
+    if (e.pointerType !== "touch") bio.classList.add("hovered");
+  });
+  bio.addEventListener("pointerleave", () => {
+    bio.classList.remove("hovered");
+    reset();
+  });
   bio.addEventListener("focusin", place);
   bio.addEventListener("focusout", reset);
   bio.querySelector(".bio-trigger").addEventListener("click", () => {
