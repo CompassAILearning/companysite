@@ -118,6 +118,52 @@ document.querySelectorAll("[data-autoplay-video]").forEach((frame) => {
   sync();
 });
 
+// Team bios: CSS shows them on hover and keyboard focus. This adds tap (or click) to open, closing
+// with Escape or a click elsewhere, and placing the popup where it fits on screen.
+const bios = [...document.querySelectorAll(".bio")];
+bios.forEach((bio) => {
+  const pop = bio.querySelector(".bio-pop");
+  const place = () => {
+    pop.style.setProperty("--bio-max", "none");
+    pop.style.display = "flex";
+    const { offsetWidth: width, offsetHeight: height } = pop;
+    pop.style.display = "";
+    const box = bio.getBoundingClientRect();
+    const margin = 16;
+    const left = box.left + box.width / 2 - width / 2;
+    const maxLeft = document.documentElement.clientWidth - margin - width;
+    pop.style.setProperty("--bio-dx", `${Math.max(margin, Math.min(left, maxLeft)) - left}px`);
+    // Room on each side after the gap next to the picture (18px) and a small margin at the edge.
+    const above = box.top - (document.querySelector(".site-header")?.offsetHeight || 0) - 26;
+    const below = window.innerHeight - box.bottom - 26;
+    const up = below < height && above > below;
+    bio.classList.toggle("bio-up", up);
+    pop.style.setProperty("--bio-max", `${Math.max(160, up ? above : below)}px`);
+  };
+  const reset = () => bio.classList.remove("closed");
+  bio.addEventListener("pointerenter", place);
+  bio.addEventListener("pointerleave", reset);
+  bio.addEventListener("focusin", place);
+  bio.addEventListener("focusout", reset);
+  bio.querySelector(".bio-trigger").addEventListener("click", () => {
+    reset();
+    place();
+    bio.classList.toggle("open");
+  });
+});
+if (bios.length) {
+  document.addEventListener("click", (e) => {
+    bios.forEach((bio) => bio.contains(e.target) || bio.classList.remove("open"));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    bios.forEach((bio) => {
+      bio.classList.remove("open");
+      if (bio.matches(":hover, :focus-within")) bio.classList.add("closed");
+    });
+  });
+}
+
 // Sign-up form: client-side validation only.
 // TODO: POST to the real sign-up endpoint once the backend exists.
 const form = document.getElementById("signup-form");

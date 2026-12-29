@@ -234,6 +234,7 @@ _sections: &sections
             - { name: name, label: Name }
             - { name: role, label: Role }
             - { name: photo, label: Photo (square works best), widget: image, required: false }
+            - { name: bio, label: Short bio (pops up over the picture; leave empty for none), widget: text, required: false }
             - name: icon
               label: Icon (shown when there is no photo; leave empty for initials)
               widget: select
@@ -256,6 +257,7 @@ _sections: &sections
             - { name: name, label: Name }
             - { name: role, label: Role }
             - { name: photo, label: Photo (square works best), widget: image, required: false }
+            - { name: bio, label: Short bio (pops up over the picture; leave empty for none), widget: text, required: false }
             - name: icon
               label: Icon (shown when there is no photo; leave empty for initials)
               widget: select

@@ -334,6 +334,40 @@ main section[id] { scroll-margin-top: 92px; }
   display: grid; place-items: center; font-weight: 800; font-size: 2rem; color: var(--blue);
   background: linear-gradient(135deg, #dfe4fd, #bdf8de);
 }
+/* Bio popup. main.js sets --bio-dx, --bio-max and .bio-up to keep it on screen. */
+.bio { position: relative; width: 120px; margin: 0 auto 16px; }
+.bio .avatar { margin: 0; }
+.bio-trigger { display: block; padding: 0; border: 0; border-radius: 50%; background: none; font: inherit; cursor: pointer; transition: box-shadow .2s; }
+.bio-trigger:hover, .bio.open .bio-trigger { box-shadow: 0 0 0 3px var(--white), 0 0 0 6px var(--blue); }
+.bio-pop {
+  --bio-line: rgba(var(--blue-rgb), .16);
+  display: none; flex-direction: column; position: absolute; z-index: 20; top: calc(100% + 18px); left: 50%;
+  width: min(540px, calc(100vw - 32px)); max-height: var(--bio-max, none);
+  transform: translateX(calc(-50% + var(--bio-dx, 0px)));
+  border: 1px solid var(--bio-line); border-radius: 16px; background: var(--white); text-align: left;
+  box-shadow: 0 2px 6px rgba(19, 45, 58, .06), 0 20px 48px rgba(19, 45, 58, .18);
+  animation: bio-in .18s ease-out;
+}
+/* Pointer to the picture */
+.bio-pop::before {
+  content: ""; position: absolute; top: -8px; left: calc(50% - var(--bio-dx, 0px)); width: 14px; height: 14px; margin-left: -7px;
+  transform: rotate(45deg); background: var(--blue-softer); border: solid var(--bio-line); border-width: 1px 0 0 1px;
+}
+.bio-up .bio-pop { top: auto; bottom: calc(100% + 18px); }
+.bio-up .bio-pop::before { top: auto; bottom: -8px; background: var(--white); border-width: 0 1px 1px 0; }
+/* Bridges the gap so the popup stays open while the pointer moves onto it */
+.bio:hover::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; }
+.bio-up:hover::after { top: -18px; }
+.bio-head { flex: none; position: relative; padding: 16px 24px 14px; border-bottom: 1px solid var(--bio-line); border-radius: 15px 15px 0 0; background: var(--blue-softer); }
+.bio-body { padding: 16px 24px 20px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--blue-soft) transparent; }
+.team-grid .bio-pop p { margin: 0; font-size: .9375rem; line-height: 1.6; color: var(--text); }
+.team-grid .bio-body p + p { margin-top: 12px; }
+.team-grid .bio-pop .bio-name { font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
+.team-grid .bio-pop .bio-role { margin-top: 2px; font-size: .875rem; font-weight: 600; line-height: 1.4; color: var(--blue); }
+.bio.open .bio-pop, .bio:not(.closed):has(:focus-visible) .bio-pop { display: flex; }
+@media (hover: hover) { .bio:not(.closed):hover .bio-pop { display: flex; } }
+@keyframes bio-in { from { opacity: 0; translate: 0 6px; } }
+@media (prefers-reduced-motion: reduce) { .bio-pop { animation: none; } }
 .avatar .step-icon { width: 60px; height: 60px; margin: 0; }
 .team-grid h3 { font-size: 1.125rem; }
 .team-grid p { margin: 4px 0 0; color: var(--muted); }

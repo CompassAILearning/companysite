@@ -93,31 +93,34 @@
         {
           "name": "Keithe Williams",
           "role": "Co-Founder & CEO",
-          "photo": "",
+          "photo": "/assets/img/team/keithe-williams.webp",
+          "bio": "Keithe Williams is the co-founder and CEO of CompassAI. A U.S. Air Force veteran, he has spent more than 20 years building technical learning programs at Google, Microsoft, a national tech education nonprofit, and high-growth startups. He has also taught computer science. He holds an MBA from Kennesaw State University, along with Google Cloud and AWS certifications in generative AI and cloud architecture.",
           "icon": "compass"
         },
         {
           "name": "Juanya Williams",
           "role": "Co-Founder & CTO",
-          "photo": "",
+          "photo": "/assets/img/team/juanya-williams.webp",
           "icon": "code"
         },
         {
           "name": "Dawn Williams, PhD.",
           "role": "Chief Learning Officer",
-          "photo": "",
+          "photo": "/assets/img/team/dawn-williams.webp",
+          "bio": "Dr. Dawn Williams brings more than 25 years of experience in education, research, and human development. Her career spans teaching and research in elementary and higher education, as well as supporting adult learners and working professionals. This breadth of experience gives her a strong understanding of how people learn, develop, and succeed in educational and professional settings.\n\nShe holds a PhD in Educational Policy, Organizations, and Leadership from the University of Washington, a Master of Education in Human Development and Psychology from Harvard University, and two bachelor's degrees from the University of Michigan, in Elementary Education and in African & African American Studies.",
           "icon": "learning"
         },
         {
           "name": "Hyun Jin Oh",
           "role": "Head of Operations",
-          "photo": "",
+          "photo": "/assets/img/team/hyun-jin-oh.webp",
           "icon": "operations"
         },
         {
           "name": "Darrell Toney",
           "role": "Lead Developer",
-          "photo": "",
+          "photo": "/assets/img/team/darrell-toney.webp",
+          "bio": "Darrell Toney leads software architecture and development at CompassAI. He works with the team to turn complex business requirements into software that is easy to use and can grow with the organization. He is also the founder of Concrete Kreative, a technology consulting firm specializing in digital product development and business process automation.",
           "icon": "terminal"
         }
       ],
@@ -126,13 +129,14 @@
         {
           "name": "Stephen Vanterpool",
           "role": "ML/LLM Advisor",
-          "photo": "",
+          "photo": "/assets/img/team/stephen-vanterpool.webp",
           "icon": "network"
         },
         {
           "name": "Adrienne Williams, Esq.",
           "role": "Legal Advisor",
-          "photo": "",
+          "photo": "/assets/img/team/adrienne-williams.webp",
+          "bio": "Adrienne Williams has more than 20 years of experience providing strategic legal and business guidance to Fortune 500 technology companies, entertainment companies, and technology startups. She has advised on intellectual property, AI, privacy and data use, commercial products and sales, compliance, digital transformation, multi-channel marketing and advertising, and monetization.\n\nAs Director and Associate General Counsel for WhatsApp Business at Meta, she led the global product team and counseled executives on business development, monetization strategy, privacy, competition law, compliance, and data use. Before joining Meta, she was Assistant General Counsel at Microsoft, where she focused on accelerating digital transformation for enterprise customers across key industries.",
           "icon": "legal"
         }
       ]
