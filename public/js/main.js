@@ -125,7 +125,7 @@ bios.forEach((bio) => {
   const pop = bio.querySelector(".bio-pop");
   const place = () => {
     pop.style.setProperty("--bio-max", "none");
-    pop.style.display = "block";
+    pop.style.display = "flex";
     const { offsetWidth: width, offsetHeight: height } = pop;
     pop.style.display = "";
     const box = bio.getBoundingClientRect();
@@ -133,9 +133,9 @@ bios.forEach((bio) => {
     const left = box.left + box.width / 2 - width / 2;
     const maxLeft = document.documentElement.clientWidth - margin - width;
     pop.style.setProperty("--bio-dx", `${Math.max(margin, Math.min(left, maxLeft)) - left}px`);
-    // Room on each side after the gap next to the picture (12px) and a small margin at the edge.
-    const above = box.top - (document.querySelector(".site-header")?.offsetHeight || 0) - 20;
-    const below = window.innerHeight - box.bottom - 20;
+    // Room on each side after the gap next to the picture (18px) and a small margin at the edge.
+    const above = box.top - (document.querySelector(".site-header")?.offsetHeight || 0) - 26;
+    const below = window.innerHeight - box.bottom - 26;
     const up = below < height && above > below;
     bio.classList.toggle("bio-up", up);
     pop.style.setProperty("--bio-max", `${Math.max(160, up ? above : below)}px`);
